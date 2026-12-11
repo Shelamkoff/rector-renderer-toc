@@ -27,7 +27,11 @@ jobs:
         run: |
           npm ci --ignore-scripts
           node scripts/build-package.mjs
-      - run: npm install --ignore-scripts --legacy-peer-deps --no-audit --no-fund --no-save --package-lock=false --install-links ./.deps/editor/packages/model
+      - name: Install dependencies and make the GitHub model available
+        run: |
+          npm install --ignore-scripts --legacy-peer-deps --no-audit --no-fund --package-lock=false
+          mkdir -p node_modules/@shelamkoff
+          ln -s "$PWD/.deps/editor/packages/model" node_modules/@shelamkoff/rector-model
       - run: npm test
       - run: node .deps/editor/node_modules/typescript/bin/tsc -p tsconfig.json
       - run: npm pack --dry-run --ignore-scripts
