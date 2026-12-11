@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Shelamkoff/editor
+          ref: master
+          path: .deps/editor
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+      - name: Build Rector Core and the document model
+        working-directory: .deps/editor
+        run: |
+          npm ci --ignore-scripts
+          node scripts/build-package.mjs
+      - run: npm install --ignore-scripts --legacy-peer-deps --no-audit --no-fund --no-save --package-lock=false --install-links ./.deps/editor/packages/model
+      - run: npm test
+      - run: node .deps/editor/node_modules/typescript/bin/tsc -p tsconfig.json
+      - run: npm pack --dry-run --ignore-scripts

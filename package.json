@@ -1,0 +1,43 @@
+{
+  "name": "@shelamkoff/rector-renderer-toc",
+  "version": "0.1.0",
+  "description": "Read-only table of contents renderer for Rector",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./styles.css": "./src/toc.css",
+    "./shared": {
+      "types": "./src/shared.d.ts",
+      "import": "./src/shared.js"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@shelamkoff/rector-model": "^2.0.1"
+  },
+  "dependencies": {
+    "entities": "8.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Shelamkoff/rector-renderer-toc.git"
+  }
+}
