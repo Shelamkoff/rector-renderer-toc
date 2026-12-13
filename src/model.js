@@ -1,4 +1,4 @@
-import { decodeHTML } from 'entities'
+import { decodeHTML, decodeHTMLAttribute } from 'entities'
 import { createInlineTextResolver } from './inlineDefinitions.js'
 
 export const TOC_TYPE = 'toc'
@@ -50,6 +50,17 @@ export const tocSchema = Object.freeze({
   },
   encode(data) { return { dataVersion: 1, data: normalizeTocData(data) } },
 })
+
+function hasLiteralClass(tag) {
+  // Consume each complete attribute so quoted values cannot supply its name.
+  const attributes = /([^\t\n\f\r "'<>/=]+)(?:[\t\n\f\r ]*=[\t\n\f\r ]*(?:"([^"]*)"|'([^']*)'|([^\t\n\f\r >]+)))?/g
+  for (const [, name, doubleQuoted, singleQuoted, unquoted] of tag.matchAll(attributes)) {
+    if (name.toLowerCase() !== 'class') continue
+    const value = decodeHTMLAttribute(doubleQuoted ?? singleQuoted ?? unquoted ?? '')
+    return value.split(/[\t\n\f\r ]+/).includes('oe-inline-literal')
+  }
+  return false
+}
 
 /** Plain-text extraction without inserting author HTML into a live DOM. */
 function richTextToText(html, resolveInlineToken) {
@@ -117,9 +128,7 @@ function richTextToText(html, resolveInlineToken) {
     if (/^\/span(?:\s|$)/i.test(tag)) {
       if (spanStack.pop()) literalSpanDepth--
     } else if (/^span(?:\s|\/|$)/i.test(tag) && !/\/\s*$/.test(tag)) {
-      const classAttribute = /(?:^|\s)class\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(tag)
-      const literal = (classAttribute?.[1] ?? classAttribute?.[2] ?? classAttribute?.[3] ?? '')
-        .split(/\s+/).includes('oe-inline-literal')
+      const literal = hasLiteralClass(tag)
       spanStack.push(literal)
       if (literal) literalSpanDepth++
     }

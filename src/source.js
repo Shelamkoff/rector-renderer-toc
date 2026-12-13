@@ -45,7 +45,7 @@ export function createTocSourceState(options = {}, onDestroy) {
   const report = error => {
     try {
       const result = options.onError?.(error)
-      if (result && typeof result.then === 'function') Promise.resolve(result).catch(() => {})
+      if (result && (typeof result === 'object' || typeof result === 'function')) Promise.resolve(result).catch(() => {})
     } catch {}
   }
   // A prepared projection can be validated before an external DOM renderer

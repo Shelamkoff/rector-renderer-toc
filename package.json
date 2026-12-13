@@ -27,7 +27,7 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "test": "node scripts/run-node-tests.mjs test .test.js",
     "typecheck": "tsc -p tsconfig.json"
   },
   "peerDependencies": {
