@@ -8,7 +8,10 @@ export function sameHeadings(left, right) {
     item.id === right[index].id && item.level === right[index].level && item.text === right[index].text)
 }
 
-/** Shared heading projection and subscriptions. One instance per document. */
+/** Shared heading projection and subscriptions. One instance per document.
+ * @param {import('./index.js').TocSourceOptions} [options]
+ * @param {() => void} [onDestroy]
+ */
 export function createTocSourceState(options = {}, onDestroy) {
   if (!options || typeof options !== 'object' || Array.isArray(options)) {
     throw new TypeError('TOC source options must be an object')
@@ -44,6 +47,7 @@ export function createTocSourceState(options = {}, onDestroy) {
   }
   const report = error => {
     try {
+      /** @type {unknown} */
       const result = options.onError?.(error)
       if (result && (typeof result === 'object' || typeof result === 'function')) Promise.resolve(result).catch(() => {})
     } catch {}

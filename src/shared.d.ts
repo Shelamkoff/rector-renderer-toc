@@ -14,7 +14,8 @@ export declare function createTocSourceState(options?: TocSourceOptions, onDestr
   source: TocSource
   assertLive(): void
   captureProjection<T>(project: () => T): { next: T, expectedRevision: number }
-  projectDocument(data: EditorOutputData): readonly TocHeading[]
+  /** A single heading update projects the changed blocks without serializing the document. */
+  projectDocument(data: Pick<EditorOutputData, 'blocks'> & Partial<EditorOutputData>): readonly TocHeading[]
   publishHeadings(headings: readonly TocHeading[]): void
   report(error: unknown): void
 }

@@ -54,7 +54,11 @@ export function createTocRenderer(options = {}) {
 }
 
 /** Render a snapshot and synchronize both TOC entries and heading fragments. */
-export function renderTocDocument(renderer, documentData, container, { source, anchorPrefix } = {}) {
+export function renderTocDocument(
+  renderer, documentData, container,
+  /** @type {Partial<Parameters<typeof import('./index.js').renderTocDocument>[3]>} */
+  { source, anchorPrefix } = {},
+) {
   if (!source || typeof source.setDocument !== 'function') {
     throw new TypeError('renderTocDocument requires a writable TOC source')
   }

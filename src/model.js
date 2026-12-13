@@ -145,7 +145,11 @@ export function htmlToText(html) {
 }
 
 /** Pure document-to-headings projection; does not read DOM or make requests. */
-export function collectTocHeadings(documentData, { inlineToText, textFromBlock, inlinePlugins } = {}) {
+export function collectTocHeadings(
+  documentData,
+  /** @type {import('./index.js').TocExtractionOptions} */
+  { inlineToText, textFromBlock, inlinePlugins } = {},
+) {
   const automaticToText = createInlineTextResolver(inlinePlugins)
   if (!isRecord(documentData) || !Array.isArray(documentData.blocks)) {
     throw new TypeError('TOC source requires a document with blocks')

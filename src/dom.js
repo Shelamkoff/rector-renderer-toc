@@ -79,7 +79,11 @@ function watchScrolling(window, offsets, finish) {
   return stop
 }
 
-export function createTocView(document, { anchorPrefix, navigate } = {}) {
+export function createTocView(
+  document,
+  /** @type {Pick<import('./index.js').TocOptions, 'anchorPrefix' | 'navigate'>} */
+  { anchorPrefix, navigate } = {},
+) {
   const nav = document.createElement('nav')
   nav.className = 'rector-toc'
   // A block can be focused programmatically without adding a redundant Tab stop;
@@ -307,7 +311,11 @@ export function createTocView(document, { anchorPrefix, navigate } = {}) {
 }
 
 /** Add permanent fragment targets after EditorRenderer.renderTo or render(). */
-export function applyTocAnchors(container, { anchorPrefix } = {}) {
+export function applyTocAnchors(
+  container,
+  /** @type {Pick<import('./index.js').TocOptions, 'anchorPrefix'>} */
+  { anchorPrefix } = {},
+) {
   if (!container || typeof container.querySelectorAll !== 'function') {
     throw new TypeError('applyTocAnchors requires an element container')
   }
